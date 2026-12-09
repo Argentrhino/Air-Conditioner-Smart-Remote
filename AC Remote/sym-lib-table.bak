@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "smart_ac_remote") (type "KiCad") (uri "/Users/jaydonliu/Desktop/Air-Conditioner-Smart-Remote/smart_ac_remote.kicad_sym") (options "") (descr ""))
+)
