@@ -3,7 +3,7 @@ title: "Smart A/C Remote"
 github: "https://github.com/Argentrhino/Air-Conditioner-Smart-Remote"
 description: "It is a touchscreen IR remote run by an ESP32 which will have an infrared LED to control my Mitsubishi A/C indoor unit. I am building it to replace the remote control it came with as it is an older unit and the remote controller is failing and hard to use. "
 created_at: "2026-12-08"
-total_time: "7h"
+total_time: "8h"
 ---
 
 # December 9, 2026: I drew the schematic for my PCB
@@ -24,7 +24,7 @@ Today, I completed the schematic by adding a temperature and humidity sensor to 
 ![](https://fabricate.hackclub-assets.com/078dc3b1cc35cbd975181dfdb2dc9ede7932ec7253b161170d7e8622d8239b13/image-png/Screenshot%202026-12-10%20at%2010.20.13%E2%80%AFpm.png)
 ![](https://fabricate.hackclub-assets.com/e8544dea71d1f6de0dfd77169676a260d40e9ad4b451d2ee8196767e6b3728b5/image-png/Screenshot%202026-12-10%20at%2010.20.42%E2%80%AFpm.png)
 
-**Total time spent: 2h**
+**Total time spent: 2h 30m**
 
 # December 12, 2026: Completed the PCB and refined
 <!-- fabricate:entry 5961 -->
@@ -34,4 +34,4 @@ The PCB was finally completed, routing and all! I refined the footprint of the E
 ![](https://fabricate.hackclub-assets.com/2f7ee638a9c7f0860fa415aec9b42ce01c882d1dfd1836da763821458601c8da/image-png/Screenshot%202026-12-12%20at%2010.00.44%E2%80%AFam.png)
 ![](https://fabricate.hackclub-assets.com/afde416dbe0cf2fb91cbfc73e6c32c5aa1d500f8b1389aab46562ec327cf607f/image-png/Screenshot%202026-12-12%20at%2010.01.17%E2%80%AFam.png)
 
-**Total time spent: 2h 30m**
+**Total time spent: 3h**
