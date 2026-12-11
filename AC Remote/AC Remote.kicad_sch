@@ -3434,10 +3434,6 @@
 		(uuid "07f0912a-e6eb-45fe-ae18-8f57a40c1ecc")
 	)
 	(no_connect
-		(at 57.15 92.71)
-		(uuid "37f67341-1e34-45b8-a161-8cdcd9f725dc")
-	)
-	(no_connect
 		(at 57.15 69.85)
 		(uuid "4fa01aab-e2e5-4040-b21e-ffb681e7d904")
 	)
@@ -3468,10 +3464,6 @@
 	(no_connect
 		(at 57.15 36.83)
 		(uuid "95af7fff-2f11-4af9-aa81-5e3ae2dd7e66")
-	)
-	(no_connect
-		(at 72.39 62.23)
-		(uuid "95bcbf4d-c104-4eeb-ad9f-6e28d1a76454")
 	)
 	(no_connect
 		(at 57.15 41.91)
@@ -3635,6 +3627,26 @@
 	)
 	(wire
 		(pts
+			(xy 57.15 92.71) (xy 69.85 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "429a24f1-b72f-4918-bbe2-bff99bb7bca4")
+	)
+	(wire
+		(pts
+			(xy 93.98 106.68) (xy 93.98 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47426ad7-0549-434f-8847-800dd6a10979")
+	)
+	(wire
+		(pts
 			(xy 179.07 93.98) (xy 179.07 97.79)
 		)
 		(stroke
@@ -3695,6 +3707,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 106.68) (xy 106.68 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b92c705-56fa-467c-8d99-fe1f767f48bd")
+	)
+	(wire
+		(pts
 			(xy 218.44 49.53) (xy 218.44 52.07)
 		)
 		(stroke
@@ -3722,6 +3744,16 @@
 			(type default)
 		)
 		(uuid "62f7dc03-91dc-49ac-a538-9c39d7c297cd")
+	)
+	(wire
+		(pts
+			(xy 72.39 62.23) (xy 99.06 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6715d64c-c014-4672-b051-1bec8579ceac")
 	)
 	(wire
 		(pts
@@ -3772,6 +3804,16 @@
 			(type default)
 		)
 		(uuid "7a1f86bb-982f-4a1a-9c3e-c3a4267b9259")
+	)
+	(wire
+		(pts
+			(xy 106.68 93.98) (xy 106.68 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c68cdfa-8e6d-405a-8bbb-76bebc840442")
 	)
 	(wire
 		(pts
@@ -3942,6 +3984,16 @@
 			(type default)
 		)
 		(uuid "b637cace-9d14-46d6-8a2e-0f7d72aad78c")
+	)
+	(wire
+		(pts
+			(xy 93.98 93.98) (xy 93.98 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9c79f50-80c3-417b-aec3-52c0b718783c")
 	)
 	(wire
 		(pts
@@ -4383,6 +4435,16 @@
 		)
 		(uuid "91a18cea-5396-4881-8a47-fa48d300c452")
 	)
+	(label "SD_CS"
+		(at 90.17 62.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "942bdb6e-d1fa-428b-96ce-49f4e50d8c11")
+	)
 	(label "LED_+"
 		(at 223.52 52.07 0)
 		(effects
@@ -4403,6 +4465,16 @@
 		)
 		(uuid "b049ad94-9beb-42ce-8533-731076be29f2")
 	)
+	(label "SD_CS"
+		(at 60.96 92.71 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc1e5400-7338-4834-94dd-5fb5fda31f6a")
+	)
 	(label "LCD_LED"
 		(at 90.17 54.61 0)
 		(effects
@@ -4412,6 +4484,16 @@
 			(justify left bottom)
 		)
 		(uuid "c1e752e5-e692-4fe7-bce4-f0dbdab86f0c")
+	)
+	(label "CTP_SDA"
+		(at 93.98 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c2c43b4e-6088-43c3-92aa-28cb0a0fa572")
 	)
 	(label "CTP_SDA"
 		(at 60.96 97.79 0)
@@ -4452,6 +4534,16 @@
 			(justify left bottom)
 		)
 		(uuid "cdea7a68-2f78-4540-b605-d302d2c0a4d0")
+	)
+	(label "CTP_SCL"
+		(at 106.68 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d5c20872-e756-4fe3-942e-f3a9ef15afcd")
 	)
 	(label "LCD_RST"
 		(at 60.96 118.11 0)
@@ -5157,6 +5249,88 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 93.98 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "30a2561c-1f01-487e-909d-48d448bc6589")
+		(property "Reference" "R6"
+			(at 96.52 101.5999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 96.52 104.1399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 92.202 102.87 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 93.98 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "42662f81-bec7-4b54-9ef8-530cb00f0168")
+		)
+		(pin "2"
+			(uuid "f5e8e0c2-e2aa-49c9-93ea-e2d7b388b973")
+		)
+		(instances
+			(project "AC Remote"
+				(path "/bc38a7c8-866b-4346-a088-d42ea26488ef"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "LED:LD271")
 		(at 134.62 52.07 90)
 		(unit 1)
@@ -5710,6 +5884,88 @@
 			(project "AC Remote"
 				(path "/bc38a7c8-866b-4346-a088-d42ea26488ef"
 					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 106.68 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5562d224-e1ee-4e4f-86d2-00ae0367b842")
+		(property "Reference" "R7"
+			(at 109.22 101.5999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 109.22 104.1399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 104.902 102.87 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 106.68 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "11b7990a-eb60-4cf1-b640-cd053f42b9ee")
+		)
+		(pin "2"
+			(uuid "cb5de064-9a98-496e-a125-9af79d274243")
+		)
+		(instances
+			(project "AC Remote"
+				(path "/bc38a7c8-866b-4346-a088-d42ea26488ef"
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -6947,6 +7203,162 @@
 			(project "AC Remote"
 				(path "/bc38a7c8-866b-4346-a088-d42ea26488ef"
 					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 93.98 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b4fbba3d-aa7a-4071-a03c-451d9cb83601")
+		(property "Reference" "#PWR024"
+			(at 93.98 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 93.98 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 93.98 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "67e164e8-cc56-43ac-b7cd-f0be488d2b5f")
+		)
+		(instances
+			(project "AC Remote"
+				(path "/bc38a7c8-866b-4346-a088-d42ea26488ef"
+					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 106.68 93.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b7a8cbc1-4d5b-4891-9b2b-4f5edf9badbb")
+		(property "Reference" "#PWR025"
+			(at 106.68 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 106.68 88.9 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 106.68 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e37ff6e7-d619-4f33-b34e-f91d0ad752d7")
+		)
+		(instances
+			(project "AC Remote"
+				(path "/bc38a7c8-866b-4346-a088-d42ea26488ef"
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
