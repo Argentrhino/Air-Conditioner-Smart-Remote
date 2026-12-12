@@ -3,7 +3,7 @@ title: "Smart A/C Remote"
 github: "https://github.com/Argentrhino/Air-Conditioner-Smart-Remote"
 description: "It is a touchscreen IR remote run by an ESP32 which will have an infrared LED to control my Mitsubishi A/C indoor unit. I am building it to replace the remote control it came with as it is an older unit and the remote controller is failing and hard to use. "
 created_at: "2026-12-08"
-total_time: "8h"
+total_time: "16h"
 ---
 
 # December 9, 2026: I drew the schematic for my PCB
@@ -35,3 +35,23 @@ The PCB was finally completed, routing and all! I refined the footprint of the E
 ![](https://fabricate.hackclub-assets.com/afde416dbe0cf2fb91cbfc73e6c32c5aa1d500f8b1389aab46562ec327cf607f/image-png/Screenshot%202026-12-12%20at%2010.01.17%E2%80%AFam.png)
 
 **Total time spent: 3h**
+
+# December 13, 2026: Slight PCB tweaks and coded basic functions of RC.
+<!-- fabricate:entry 6093 -->
+
+I tweaked the PCB traces slightly in KiCad to remove ground via, and I also added labels for the resistor values to help me when soldering. I coded some basic functions for the remote control in Visual Studio code and these functions include flap positions, saving the current state, and the basic functions of the IR modules. It was slightly confusing at first as I had to code the logic to work like the official remote control for the AC unit but the user manual which showed the remote control functions helped a lot. The code is a framework as of now, and  the infrared codes will be added after I start building as I don't have any of the hardware right now.
+
+![](https://fabricate.hackclub-assets.com/c21c98fd5358a0c7e46356f5ae9f38b9ce237d4e1faf84e5910eaecbe193278c/image-png/Screenshot%202026-12-13%20at%2010.39.16%E2%80%AFam.png)
+![](https://fabricate.hackclub-assets.com/73b936f3e067b658867908810a143dda13f3d806f2f63c68a819916b4571f32d/image-png/Screenshot%202026-12-13%20at%2010.39.48%E2%80%AFam.png)
+
+**Total time spent: 4h**
+
+# December 13, 2026 (entry 2): Slight PCB tweaks and coded basic functions of RC.
+<!-- fabricate:entry 6094 -->
+
+I tweaked the PCB traces slightly in KiCad to remove ground via, and I also added labels for the resistor values to help me when soldering. I coded some basic functions for the remote control in Visual Studio code and these functions include flap positions, saving the current state, and the basic functions of the IR modules. It was slightly confusing at first as I had to code the logic to work like the official remote control for the AC unit but the user manual which showed the remote control functions helped a lot. The code is a framework as of now, and  the infrared codes will be added after I start building as I don't have any of the hardware right now. I did use AI to generate the list of pins because it was too tedious to manually type out each pin name and number and label their functions. Autocomplete was helpful at times, as many lines of code were slightly repetitive but it would suggest the wrong things frequently so I had to code these things myself.
+
+![](https://fabricate.hackclub-assets.com/c21c98fd5358a0c7e46356f5ae9f38b9ce237d4e1faf84e5910eaecbe193278c/image-png/Screenshot%202026-12-13%20at%2010.39.16%E2%80%AFam.png)
+![](https://fabricate.hackclub-assets.com/73b936f3e067b658867908810a143dda13f3d806f2f63c68a819916b4571f32d/image-png/Screenshot%202026-12-13%20at%2010.39.48%E2%80%AFam.png)
+
+**Total time spent: 4h**
