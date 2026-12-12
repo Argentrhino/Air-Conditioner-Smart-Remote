@@ -2,12 +2,12 @@
 #include <Preferences.h>
 #include "ac_state.h"
 
-namespace AcStorage {
-constexpr const char* kNamespace = "ac_remote";
+namespace flash_storage {
+constexpr const char* Namespace = "ac_remote";
 
 inline void save(const AcState& state) {
     Preferences prefs;
-    if (!prefs.begin(kNamespace, false)) {
+    if (!prefs.begin(Namespace, false)) {
         return;
     }
     prefs.putBool("power", state.power);
@@ -16,12 +16,12 @@ inline void save(const AcState& state) {
     prefs.putChar("autoOff", state.autoOffset);
     prefs.putUChar("vSwing", state.vSwing);
     prefs.putUChar("hSwing", state.hSwing);
-    prefs.putBool("clean", state.cleanArmed);
+    prefs.putBool("clean", state.clean);
     prefs.end();
 }
 inline void load(AcState& state) {
     Preferences prefs;
-    if (!prefs.begin(kNamespace, true)) {
+    if (!prefs.begin(Namespace, true)) {
         return;
     }
     state.power = prefs.getBool("power", state.power);
@@ -30,7 +30,7 @@ inline void load(AcState& state) {
     state.autoOffset = prefs.getChar("autoOff", state.autoOffset);
     state.vSwing = prefs.getUChar("vSwing", state.vSwing);
     state.hSwing = prefs.getUChar("hSwing", state.hSwing);
-    state.cleanArmed = prefs.getBool("clean", state.cleanArmed);
+    state.clean = prefs.getBool("clean", state.clean);
     prefs.end();
 }
 
