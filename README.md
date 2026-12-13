@@ -1,3 +1,3 @@
 # Air-Conditioner-Smart-Remote
 A touchscreen wall mounted IR remote run by an ESP32. It is tailored to the Mitsubishi Heavy Industries SRK63ZEA-S/SRK71ZEA-S/SRK80ZEA-S.
-AI USAGE DECLARATION: AI was used to help teach myself which function button corresponded to what in KiCad as I have never used the app before and I also learnt to use net labels from it so I would not have a bunch of messy wires. It also helped me diagnose a few simple errors related to my circuitry. I also used AI to assist me in writing the firmware and using auto complete to do repetitive blocks. I also used it to create an organised list of pins.
+AI USAGE DECLARATION: I used AI to assist me in writing the firmware and to identify bugs in my code.
