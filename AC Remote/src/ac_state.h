@@ -1,4 +1,7 @@
 #pragma once
+
+
+
 void Main_Power();
 enum ActivePowerMode { NORMAL, HIGH_POWER, ECONOMY };
 extern ActivePowerMode PowerMode;
@@ -22,6 +25,7 @@ extern int fanIndex[5];
 void nextFanSpeed();
 extern const char* Swing_V[7];
 extern const char* Swing_H[9];
+
 void nextSwing_V();
 void nextSwing_H();
 extern int Swing_VIndex[5];

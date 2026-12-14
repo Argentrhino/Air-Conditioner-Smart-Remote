@@ -24,12 +24,15 @@ void pin_setup() {
 pinMode(IR_RX_PIN, INPUT);
 pinMode(IR_TX_PIN, OUTPUT);
 digitalWrite(IR_TX_PIN, LOW);
+
+
 pinMode(LCD_CS_PIN, OUTPUT);
 digitalWrite(LCD_CS_PIN, HIGH);
 pinMode(LCD_RST_PIN, OUTPUT);
 digitalWrite(LCD_RST_PIN, HIGH);
 pinMode(CTP_RST_PIN, OUTPUT);
 digitalWrite(CTP_RST_PIN, HIGH);
+
 pinMode(SD_CS_PIN, OUTPUT);
 digitalWrite(SD_CS_PIN, HIGH);
 pinMode(LCD_LED_PIN, OUTPUT);
@@ -52,6 +55,7 @@ if (modeIndex == 0) {
     Serial.println(tempC[modeIndex]);
   }
 Serial.println(modes[modeIndex]);
+
 nextMode();
 nextSwing_V();
 nextSwing_H();
@@ -60,6 +64,9 @@ printState();
 pin_setup();
 sendAcCommand();
 }
+
+
+
 void loop() {
 int irVal = digitalRead(IR_RX_PIN);
-}
+} //this isn't used for now

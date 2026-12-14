@@ -39,7 +39,7 @@ void nextMode() {
   } else if (modeIndex == 4 && PowerMode == ECONOMY) {
     PowerMode = NORMAL;
   }
-  if (modeIndex == 2 || modeIndex == 4) { // heat or FAN
+  if (modeIndex == 2 || modeIndex == 4) { // heat or fan
     Wet_Mode = false;
   } else { // auto, cool or dry
     Wet_Mode = true;
@@ -73,7 +73,6 @@ void TempUp() {
     // do nothing for fan (mode 4)
 
 }
-
 void TempDown() {
   if (modeIndex == 0) {
     if (Auto_OffsetC > min_Auto_OffsetC) {
