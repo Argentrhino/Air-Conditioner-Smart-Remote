@@ -3,7 +3,7 @@ title: "Smart A/C Remote"
 github: "https://github.com/Argentrhino/Air-Conditioner-Smart-Remote"
 description: "It is a touchscreen IR remote run by an ESP32 which will have an infrared LED to control my Mitsubishi A/C indoor unit. I am building it to replace the remote control it came with as it is an older unit and the remote controller is failing and hard to use. "
 created_at: "2026-12-08"
-total_time: "12h"
+total_time: "13h 30m"
 ---
 
 # December 9, 2026: I drew the schematic for my PCB
@@ -45,3 +45,12 @@ I tweaked the PCB traces slightly in KiCad to remove ground via, and I also adde
 ![](https://fabricate.hackclub-assets.com/21e2e9e47d830edf6bebb4a500f9e10c401e3dd4e1a756d70a0c1ed052201806/image-png/Screenshot%202026-12-13%20at%209.38.27%E2%80%AFpm.png)
 
 **Total time spent: 4h**
+
+# December 14, 2026: Coded the basic logic of RC.
+<!-- fabricate:entry 6249 -->
+
+I refined the logic for the remote control such as temperature control, fan speed, flaps and louvres and mode. I coded it so that these settings would be saved for each mode so your preferences can be kept separate from other modes. I also made sure to copy the temperature offset instead of an absolute set temperature from the remote control's behaviour. It starts at 0 which is the current temperature and goes to +6 or -6. I also made sure that behaviour is exclusive to auto and that there is no temperature control for fan mode. I also coded in the high power and economy settings.
+
+![](https://fabricate.hackclub-assets.com/796504235beeb9c2c64457c137139f1491364b187b0a1a92426d8224e06e9e2a/image-png/Screenshot%202026-12-14%20at%209.27.48%E2%80%AFpm.png)
+
+**Total time spent: 1h 30m**
