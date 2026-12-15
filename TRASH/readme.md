@@ -1,0 +1,1 @@
+Files in the trash folder are complete garbage and useless please ignore.
