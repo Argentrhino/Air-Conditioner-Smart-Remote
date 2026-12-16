@@ -23,9 +23,7 @@ int max_tempC = 30;
 
 float Room_TempC = 24.0f;
 float Room_HumidityRh = 50.0f;
-int Read_IR_Demodulator() {
-    return digitalRead(IR_RX_PIN);
-}
+
 ActivePowerMode PowerMode = NORMAL;
 const char* PowerModeName() {
   if (PowerMode == HIGH_POWER) return "HIGH_POWER";

@@ -1,7 +1,10 @@
 #include <Arduino.h>
 #include <pins.h>
 #include <ac_state.h>
-
+#include <ir_driver.h>
+#include <sensors_driver.h>
+#include <web_ui.h>
+#include <ui.h>
 void sendAcCommand() {
   if (!powerOn) {
     Serial.println("TX: OFF");
@@ -17,7 +20,7 @@ void sendAcCommand() {
   } else {
     Serial.println(tempC[modeIndex]);
   }
-  Serial.println("C");
+  Serial.print("C");
 }
 
 void pin_setup() {
@@ -63,10 +66,20 @@ Main_Power();
 printState();
 pin_setup();
 sendAcCommand();
+initialise_IR();
+initialise_Sensors();
+update_Sensors();
+print_Sensors();
+Send_Packet(Build_Packet());
+initialise_UI();
+update_UI();
+initialise_WebUI();
 }
 
 
 
 void loop() {
 int irVal = digitalRead(IR_RX_PIN);
+update_UI();
+update_WebUI();
 } //this isn't used for now
