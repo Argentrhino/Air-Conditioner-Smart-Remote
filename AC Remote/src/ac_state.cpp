@@ -1,15 +1,15 @@
 #include <Arduino.h>
-#include <pins.h>
-#include <ac_state.h>
+#include "pins.h"
+#include "ac_state.h"
 bool powerOn=false;
 int tempC[5] = {0, 25, 18, 24, 0};
 bool Allergen_Clr = false;
 bool Clean_Scheduled = false;
 bool Wet_Mode = true;
 const char* modes[5] = {"AUTO", "COOL", "HEAT", "DRY", "FAN"};
-int modeIndex = 1;
+int Mode_ID = 1;
 const char* fanSpeeds[5] = {"AUTO", "HI", "MED", "LO", "ULO"};
-int fanIndex[5] = {0, 0, 0, 0, 0};
+int FanSpeed[5] = {0, 0, 0, 0, 0};
 int Auto_OffsetC = 0;
 int min_Auto_OffsetC = -6;
 int max_Auto_OffsetC = 6;
@@ -20,9 +20,11 @@ int Swing_VIndex[5] = {0, 0, 0, 0, 0};
 int Swing_HIndex[5] = {0, 0, 0, 0, 0};
 int min_tempC = 18;
 int max_tempC = 30;
-
 float Room_TempC = 24.0f;
 float Room_HumidityRh = 50.0f;
+
+
+
 
 ActivePowerMode PowerMode = NORMAL;
 const char* PowerModeName() {
@@ -30,25 +32,30 @@ const char* PowerModeName() {
   if (PowerMode == ECONOMY) return "ECONOMY";
   return "NORMAL";
 }
-void nextMode() {
-  modeIndex = (modeIndex + 1) % 5;
-  if (PowerMode == HIGH_POWER) {
+void Apply_Mode_Rules() {
+  Wet_Mode = !(Mode_ID == 2 || Mode_ID == 4);
+  if (Mode_ID == 4) {
     PowerMode = NORMAL;
-  } else if (modeIndex == 4 && PowerMode == ECONOMY) {
+  } else if (PowerMode == HIGH_POWER) {
     PowerMode = NORMAL;
   }
-  if (modeIndex == 2 || modeIndex == 4) { // heat or fan
-    Wet_Mode = false;
-  } else { // auto, cool or dry
-    Wet_Mode = true;
-  }
 }
-void nextSwing_V() {
-  Swing_VIndex[modeIndex] = (Swing_VIndex[modeIndex] + 1) % 7;
+void Set_Mode(int New_Mode) {
+  if (New_Mode < 0 || New_Mode > 4 || New_Mode == Mode_ID) return;
+  Mode_ID = New_Mode;
+  Apply_Mode_Rules();
 }
-
-void nextSwing_H() {
-  Swing_HIndex[modeIndex] = (Swing_HIndex[modeIndex] + 1) % 9;
+void Set_Swing_V(int New_Index) {
+  if (New_Index < 0 || New_Index >= 7) return;
+  Swing_VIndex[Mode_ID] = New_Index;
+}
+void Set_Swing_H(int New_Index) {
+  if (New_Index < 0 || New_Index >= 9) return;
+  Swing_HIndex[Mode_ID] = New_Index;
+}
+void Set_FanSpeed(int New_Speed){
+  if (New_Speed < 0 || New_Speed >= 5) return;
+  FanSpeed[Mode_ID] = New_Speed;
 }
 void Main_Power() {
   bool wasOn = powerOn;
@@ -58,34 +65,34 @@ void Main_Power() {
     Clean_Scheduled = false;
   }
 }
+
+
 void TempUp() {
-  if (modeIndex == 0) {
+  if (Mode_ID == 0) {
     if (Auto_OffsetC < max_Auto_OffsetC) {
       Auto_OffsetC = Auto_OffsetC + 1;
     }
-  } else if (modeIndex == 1 || modeIndex == 2 || modeIndex == 3) {
-    if (tempC[modeIndex] < max_tempC) {
-      tempC[modeIndex] = tempC[modeIndex] + 1;
+  } else if (Mode_ID == 1 || Mode_ID == 2 || Mode_ID == 3) {
+    if (tempC[Mode_ID] < max_tempC) {
+      tempC[Mode_ID] = tempC[Mode_ID] + 1;
     }
   }
     // do nothing for fan (mode 4)
 
 }
 void TempDown() {
-  if (modeIndex == 0) {
+  if (Mode_ID == 0) {
     if (Auto_OffsetC > min_Auto_OffsetC) {
       Auto_OffsetC = Auto_OffsetC - 1;
     }
-  } else if (modeIndex == 1 || modeIndex == 2 || modeIndex == 3) {
-    if (tempC[modeIndex] > min_tempC) {
-      tempC[modeIndex] = tempC[modeIndex] - 1;
+  } else if (Mode_ID == 1 || Mode_ID == 2 || Mode_ID == 3) {
+    if (tempC[Mode_ID] > min_tempC) {
+      tempC[Mode_ID] = tempC[Mode_ID] - 1;
     }
   }
   // do nothing for fan (mode 4)
 }
-void nextFanSpeed() {
-  fanIndex[modeIndex] = (fanIndex[modeIndex] + 1) % 5;
-}
+
 void printState() {
   Serial.print("Power: ");
   if (powerOn) {
@@ -94,27 +101,32 @@ void printState() {
     Serial.println("OFF");
   }
   Serial.print("Mode: ");
-  Serial.println(modes[modeIndex]);
+  Serial.println(modes[Mode_ID]);
   Serial.print("Temp: ");
-  if (modeIndex == 0) {
+  if (Mode_ID == 0) {
     if (Auto_OffsetC > 0) Serial.print("+");
     Serial.println(Auto_OffsetC);
-  } else if (modeIndex == 4) {
+  } else if (Mode_ID == 4) {
     Serial.println("N/A");
   } else {
-    Serial.println(tempC[modeIndex]);
+    Serial.println(tempC[Mode_ID]);
   }
   Serial.print("V-Swing: ");
-  Serial.println(Swing_V[Swing_VIndex[modeIndex]]);
+  Serial.println(Swing_V[Swing_VIndex[Mode_ID]]);
   Serial.print("H-Swing: ");
-  Serial.println(Swing_H[Swing_HIndex[modeIndex]]);
+  Serial.println(Swing_H[Swing_HIndex[Mode_ID]]);
 }
+
+
+
+
+
 void cyclePowerMode() {
-  if (modeIndex == 4) { // Fan mode has no boost.
+  if (Mode_ID == 4) { // Fan mode has no boost.
     PowerMode = NORMAL;
     return;
   }
-  if (modeIndex == 3) { // Dry mode only has economy.
+  if (Mode_ID == 3) { // Dry mode only has economy.
     PowerMode = (PowerMode == ECONOMY) ? NORMAL : ECONOMY;
     return;
   }

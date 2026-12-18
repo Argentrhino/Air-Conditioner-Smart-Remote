@@ -5,7 +5,6 @@
 
 
 
-
 void initialise_IR() {
     pinMode(IR_TX_PIN, OUTPUT);
     digitalWrite(IR_TX_PIN, LOW);
@@ -21,17 +20,17 @@ AC_IR_PACKET Build_Packet() {
     pkt.allergen_clr = Allergen_Clr;
     pkt.clean_scheduled = Clean_Scheduled;
     pkt.power_mode = PowerMode;
-    pkt.mode_index = modeIndex;
-    if (modeIndex == 0) {
+    pkt.mode_index = Mode_ID;
+    if (Mode_ID == 0) {
         pkt.temp_or_offset = Auto_OffsetC;
-    } else if (modeIndex == 4) {
+    } else if (Mode_ID == 4) {
         pkt.temp_or_offset = 0;
     } else {
-        pkt.temp_or_offset = tempC[modeIndex];
+        pkt.temp_or_offset = tempC[Mode_ID];
     }
-    pkt.fan_speed = fanIndex[modeIndex];
-    pkt.swing_v = Swing_VIndex[modeIndex];
-    pkt.swing_h = Swing_HIndex[modeIndex];
+    pkt.fan_speed = FanSpeed[Mode_ID];
+    pkt.swing_v = Swing_VIndex[Mode_ID];
+    pkt.swing_h = Swing_HIndex[Mode_ID];
     return pkt;
 }
 
