@@ -2250,7 +2250,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_THT:LED_D5.0mm_IRGrey"
+		(property "Footprint" "LED_THT:LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm_IRGrey"
 			(at 105.41 66.675 0)
 			(hide yes)
 			(show_name no)

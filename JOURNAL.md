@@ -3,7 +3,7 @@ title: "Smart A/C Remote"
 github: "https://github.com/Argentrhino/Air-Conditioner-Smart-Remote"
 description: "It is a touchscreen IR remote run by an ESP32 which will have an infrared LED to control my Mitsubishi A/C indoor unit. I am building it to replace the remote control it came with as it is an older unit and the remote controller is failing and hard to use. "
 created_at: "2026-12-08"
-total_time: "21h"
+total_time: "29h"
 ---
 
 # December 9, 2026: I drew the schematic for my PCB
@@ -87,8 +87,38 @@ Designing the icons for the UI was a truly frustrating and tedious process. I us
 # December 18, 2026: Refined UI and Web UI
 <!-- fabricate:entry 6742 -->
 
-I refined the interface so that instead of cycling through the options for mode, fan speed and flap positions, you can select them individually so it is a lot quicker. Because I have never coded a GUI before, I did the logic and used AI to generate the lines of coordinates for the hit boxes as I do not know how big they should reasonably be. I also got some assistance with the web requests as I have never made a web UI before. It was relatively straightforward to understand as it is built upon the control logic that I coded myself.
+I refined the interface so that instead of cycling through the options for mode, fan speed and flap positions, you can select them individually so it is a lot quicker. Because I have never coded a GUI before, I did the logic and used AI to generate the lines of coordinates for the hit boxes as I do not know how big they should reasonably be. I also got some assistance with the web requests as I have never made a web UI before. It was relatively straightforward to understand as it is built upon the control logic that I coded.
 
 ![](https://fabricate.hackclub-assets.com/83fe6dfe51a450d7e70cfcaf8ff788706ff4c109c7970d3fcca39dc3282e72e7/image-png/Screenshot%202026-12-18%20at%2010.30.15%E2%80%AFpm.png)
 
 **Total time spent: 1h 30m**
+
+# December 19, 2026: CAD for case and updated PCBs.
+<!-- fabricate:entry 6896 -->
+
+Well, it was a great thing that I caught this issue with my PCB. The display pin socket arrangement was upside down so if I were to plug things in once it is made, I would fry the display. It was a tedious process rerouting all these traces. After that, I designed the case in Fusion 360 for the remote. I still have to design a housing for the IR module that I made. I spent quite a long time today playing with measurements as I don't have the parts on hand, so this 3D model is for reference only and the exact dimensions are subject to changes once I measure up some dimensions with my calipers.
+
+![](https://fabricate.hackclub-assets.com/d5cb82a5caffbbfea7c34d49696663bf3d74dee3646f72f328cc586bc45e72fb/image-png/Screenshot%202026-12-19%20at%205.57.54%E2%80%AFpm.png)
+
+**Total time spent: 3h**
+
+# December 23, 2026: Worked on the CAD for the remote's case.
+<!-- fabricate:entry 7509 -->
+
+I designed cases for the remote control and the separate IR module through Fusion 360. The dimensions are all nominal for now because I do not have the parts yet so I cannot take precise measurements with my calipers. The CAD is almost done all I need to do is to design the lid for the IR module case tomorrow and also design a vented compartment on top of the main remote for the SHT-45 sensor module. It was a long process as I had to keep checking dimensions with whatever these data sheets provided which were just a few overall dimensions I had to work with.
+
+![](https://fabricate.hackclub-assets.com/f55d1b808279bd8a6564f5b08298f89bf79916103603d3f7cad98a63a2f543ef/image-png/Screenshot%202026-12-23%20at%2010.20.38%E2%80%AFpm.png)
+![](https://fabricate.hackclub-assets.com/5f15d228ea1d912f8ed6aa00a9f9c9215253f067144e60d8def51c63e853fced/image-png/Screenshot%202026-12-23%20at%2010.22.48%E2%80%AFpm.png)
+
+**Total time spent: 4h**
+
+# December 24, 2026: Case CAD almost complete, refined code.
+<!-- fabricate:entry 7648 -->
+
+I completed the case for the IR module in Autodesk Fusion. It has appropriate cutouts for the demodulator, IR emitter, and 4 pin header to connect to the main unit. As for the main unit, I still have to figure out how I will house the temperature and humidity sensor. With the code, I updated some of the logic on the remote to be more menu based so that you can select the exact option you want like in fan speed and flap positions so you don't have to cycle through several options.
+
+![](https://fabricate.hackclub-assets.com/3a4f1caae1be9371e781c9b36aae8ff3f02abb223b57804d2c69a7c3ea33d249/image-png/Screenshot%202026-12-24%20at%2010.26.27%E2%80%AFpm.png)
+![](https://fabricate.hackclub-assets.com/9f720342c2970af55d66bb5a59d4b72932ee74018313cb1c54c38b72276d2eee/image-png/Screenshot%202026-12-24%20at%2010.26.36%E2%80%AFpm.png)
+![](https://fabricate.hackclub-assets.com/7fea304e21b60cf36f73f344442df6226f174efa365d58a27b74b1f89e8caa72/image-png/Screenshot%202026-12-24%20at%2010.27.20%E2%80%AFpm.png)
+
+**Total time spent: 1h**

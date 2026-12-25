@@ -50,6 +50,7 @@ pinMode(CTP_INT_PIN, INPUT);
 
 void setup() {
 Serial.begin(115200);
+Load_State();
 if (Mode_ID == 0) {
     Serial.println(Auto_OffsetC);
   } else if (Mode_ID == 4) {
@@ -82,4 +83,5 @@ void loop() {
 int irVal = digitalRead(IR_RX_PIN);
 update_UI();
 update_WebUI();
+Update_Flash();
 } //this isn't used for now

@@ -7,7 +7,7 @@ void initialise_Sensors() {
   Wire.begin(CTP_SDA_PIN, CTP_SCL_PIN);
 }
 void update_Sensors() {
-  // TODO: get the SHT45 readings over Wire once i get my parts
+  // TODO: get the SHT41 readings over Wire once I get my hardware
   Room_TempC = 23.5;
   Room_HumidityRh = 50.0;
 }

@@ -1,4 +1,12 @@
 #pragma once
+void Load_State();
+void Mark_State_Changed();
+void Update_Flash();
+
+
+
+
+
 
 
 
@@ -6,16 +14,18 @@ enum ActivePowerMode { NORMAL, HIGH_POWER, ECONOMY };
 void Main_Power();
 extern ActivePowerMode PowerMode;
 const char* PowerModeName();
-void cyclePowerMode();
+void High_Power();
+void Eco();
 extern bool powerOn;
 extern int tempC[5];
 extern int Auto_OffsetC;
 extern int min_Auto_OffsetC;
 extern int max_Auto_OffsetC;
 extern bool Allergen_Clr;
-void toggleAllergenClear();
+void AllergenClear();
 extern bool Clean_Scheduled;
-void toggleClean();
+extern bool Cleaning_Active;
+void Clean();
 extern bool Wet_Mode;
 extern const char* modes[5];
 void Set_Mode(int New_Mode);

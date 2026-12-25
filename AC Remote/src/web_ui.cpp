@@ -64,7 +64,20 @@ server.on("/fan", HTTP_POST, []() {
   UI_Changed = true;
   server.send(200, "text/plain", "OK");
 });
-server.on("/power-mode", HTTP_POST, [](){Run_Action(cyclePowerMode);});
+server.on("/power-mode", HTTP_POST, []() {
+  if (server.hasArg("mode")) {
+    String m = server.arg("mode");
+    if (m == "eco") {
+      Run_Action(Eco);
+      return;
+    }
+    if (m == "high") {
+      Run_Action(High_Power);
+      return;
+    }
+  }
+  Run_Action(High_Power);
+});
 server.begin();
 Web_Started = true;
 }
