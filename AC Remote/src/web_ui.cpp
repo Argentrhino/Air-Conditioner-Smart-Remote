@@ -81,7 +81,7 @@ server.on("/power-mode", HTTP_POST, []() {
 server.begin();
 Web_Started = true;
 }
-void update_WebUI() {
+void Update_WebUI() {
   if (!Web_Started) {
     return;
   }

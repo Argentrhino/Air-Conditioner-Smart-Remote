@@ -1,4 +1,4 @@
 #pragma once
-void initialise_Sensors();
-void update_Sensors();
-void print_Sensors();
+void Init_Sensors();
+void Update_Sensors();
+void Print_Sensors();

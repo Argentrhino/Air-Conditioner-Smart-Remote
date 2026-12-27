@@ -3,5 +3,5 @@
 #define UI_SCREEN_HEIGHT 320
 extern bool UI_Changed;
 void Start_UI();
-void update_UI();
+void Update_UI();
 void handle_Touch(int x, int y);

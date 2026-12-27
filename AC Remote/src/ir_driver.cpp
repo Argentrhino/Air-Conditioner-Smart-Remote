@@ -5,7 +5,7 @@
 
 
 
-void initialise_IR() {
+void Init_IR() {
     pinMode(IR_TX_PIN, OUTPUT);
     digitalWrite(IR_TX_PIN, LOW);
     pinMode(IR_RX_PIN, INPUT);

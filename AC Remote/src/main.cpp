@@ -49,39 +49,25 @@ pinMode(CTP_INT_PIN, INPUT);
 
 
 void setup() {
-Serial.begin(115200);
-Load_State();
-if (Mode_ID == 0) {
-    Serial.println(Auto_OffsetC);
-  } else if (Mode_ID == 4) {
-    Serial.println("N/A");
-  } else {
-    Serial.println(tempC[Mode_ID]);
-  }
-Serial.println(modes[Mode_ID]);
-
-Set_Mode(0);
-Set_Swing_V(0);
-Set_Swing_H(0);
-Main_Power();
-printState();
-pin_setup();
-sendAcCommand();
-initialise_IR();
-initialise_Sensors();
-update_Sensors();
-print_Sensors();
-Send_Packet(Build_Packet());
-Start_UI();
-update_UI();
-Start_WebUI();
+  Serial.begin(115200);
+  pin_setup();
+  Load_State();
+  Print_State();
+  Init_IR();
+  Init_Sensors();
+  Update_Sensors();
+  Print_Sensors();
+  Send_Packet(Build_Packet());
+  Start_UI();
+  Update_UI();
+  Start_WebUI();
 }
 
 
 
 void loop() {
 int irVal = digitalRead(IR_RX_PIN);
-update_UI();
-update_WebUI();
+Update_UI();
+Update_WebUI();
 Update_Flash();
 } //this isn't used for now

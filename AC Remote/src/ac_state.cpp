@@ -109,7 +109,7 @@ void TempDown() {
   // do nothing for fan (mode 4)
 }
 
-void printState() {
+void Print_State() {
   Serial.print("Power: ");
   if (powerOn) {
     Serial.println("ON");

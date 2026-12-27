@@ -11,7 +11,7 @@ struct AC_IR_PACKET {
   int swing_v;
   int swing_h;
 };
-void initialise_IR();
+void Init_IR();
 int Read_IR_Demodulator();
 AC_IR_PACKET Build_Packet();
 void Send_Packet(const AC_IR_PACKET& pkt);
